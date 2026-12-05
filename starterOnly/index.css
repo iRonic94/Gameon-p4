@@ -1,0 +1,10 @@
+.success-message {
+    min-height: 691px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-sizing: border-box;
+    padding: 20px;
+}
