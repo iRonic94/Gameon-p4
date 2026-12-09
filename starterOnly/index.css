@@ -1,5 +1,6 @@
+/*modal message after the submit button*/
 .success-message {
-    min-height: 691px;
+    min-height: 675px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -7,4 +8,26 @@
     position: relative;
     box-sizing: border-box;
     padding: 20px;
+}
+
+/*adding underline for active and when the user hover the menu items */
+.main-navbar a:hover>span {
+    border-bottom: 1px solid white;
+}
+
+.main-navbar a.active>span {
+    border-bottom: 1px solid white;
+}
+
+/*Highlight invalid inputs*/
+.invalid {
+    border: 2px solid red;
+}
+
+/*Error message*/
+.error-message {
+    color: red;
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
 }

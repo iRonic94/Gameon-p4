@@ -30,7 +30,6 @@
   </div>
   <main>
     <div class="hero-section">
-      <div id="notification" class="toast"></div>
       <div class="hero-content">
         <h1 class="hero-headline">
           US Nationwide <br>
@@ -58,24 +57,24 @@
         <div class="modal-body">
           <form name="reserve" action="index.html" method="get" onsubmit="return validate(event);">
             <div class="formData">
-              <label>First Name</label><br>
-              <input class="text-control" type="text" id="first" name="first" minlength="2" required /><br>
+              <label for="z">First Name</label><br>
+              <input class="text-control" type="text" id="first" name="first" minlength="2" /><br>
             </div>
             <div class="formData">
-              <label>Last Name</label><br>
-              <input class="text-control" type="text" id="last" name="last" required /><br>
+              <label for="last">Last Name</label><br>
+              <input class="text-control" type="text" id="last" name="last" /><br>
             </div>
             <div class="formData">
-              <label>Email</label><br>
-              <input class="text-control" type="email" id="email" name="email" required /><br>
+              <label for="email">Email</label><br>
+              <input class="text-control" type="email" id="email" name="email" /><br>
             </div>
             <div class="formData">
-              <label>Birthdate</label><br>
-              <input class="text-control" type="date" id="birthdate" name="birthdate" required /><br>
+              <label for="birthdate">Birthdate</label><br>
+              <input class="text-control" type="date" id="birthdate" name="birthdate" /><br>
             </div>
             <div class="formData">
-              <label>How many tournaments have you attended? </label><br>
-              <input type="number" class="text-control" id="quantity" name="quantity" min="0" max="99" required>
+              <label for="quantity">How many tournaments have you attended? </label><br>
+              <input type="number" class="text-control" id="quantity" name="quantity" min="0" max="99">
             </div>
             <p class="text-label">Where do you want to participate this year?</p>
             <div class="formData">
@@ -106,8 +105,8 @@
             </div>
 
             <div class="formData">
-              <input class="checkbox-input" type="checkbox" id="checkbox1" checked />
-              <label class="checkbox2-label" for="checkbox1" required>
+              <input class="checkbox-input" type="checkbox" id="checkbox1" checked required />
+              <label class="checkbox2-label" for="checkbox1">
                 <span class="checkbox-icon"></span>
                 I have read and I agree to GameOn's terms and conditions.
               </label>
