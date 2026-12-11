@@ -13,10 +13,13 @@ const inputIds = [
 function validate(event) {
     event.preventDefault();
 
-
-    if (!checkFieldsNotEmpty()) {
+    const fieldsValid = checkFieldsNotEmpty();
+    const termsValid = checkTermsAndConditions();
+    const radioValid = checkRadioButtons();
+    if (!fieldsValid || !termsValid || !radioValid) {
         return false;
     }
+
     const form = document.forms["reserve"];
 
     form.innerHTML = `
@@ -76,7 +79,6 @@ function checkFieldsNotEmpty() {
                 }
                 break;
         }
-
         if (message !== "") {
 
             input.classList.add("invalid");
@@ -106,4 +108,69 @@ function checkFieldsNotEmpty() {
     });
 
     return valid;
+}
+
+
+function checkTermsAndConditions() {
+    const checkbox = document.getElementById("checkbox1");
+    const label = checkbox.nextElementSibling;
+
+    let error = checkbox.closest(".formData").querySelector(".terms-error");
+
+    if (!checkbox.checked) {
+
+        if (!error) {
+            label.insertAdjacentHTML(
+                "afterend",
+                '<span class="error-message terms-error">You must accept the terms and conditions!</span>'
+            );
+        }
+
+        return false;
+
+    } else {
+
+        if (error) {
+            error.remove();
+        }
+
+        return true;
+    }
+}
+
+function checkRadioButtons() {
+    const locations = reserveForm.querySelectorAll('input[name="location"]');
+    const locationGroup = locations[0].closest(".formData");
+
+    const selected = [...locations].some(radio => radio.checked);
+
+    let error = locationGroup.querySelector(".location-error");
+
+    if (!selected) {
+
+        // Add invalid class to all radio buttons
+        locations.forEach(radio => radio.classList.add("invalid"));
+
+        // Display only one error message
+        if (!error) {
+            locationGroup.insertAdjacentHTML(
+                "beforeend",
+                '<span class="error-message location-error">Please select a location!</span>'
+            );
+        }
+
+        return false;
+
+    } else {
+
+        // Remove invalid class
+        locations.forEach(radio => radio.classList.remove("invalid"));
+
+        // Remove error message
+        if (error) {
+            error.remove();
+        }
+
+        return true;
+    }
 }
