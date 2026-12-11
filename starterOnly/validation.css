@@ -1,0 +1,24 @@
+/*modal message after the submit button*/
+.success-message {
+    min-height: 675px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+/*Error message*/
+.error-message {
+    color: red;
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
+}
+
+/*Highlight invalid inputs*/
+.invalid {
+    border: 2px solid red;
+}

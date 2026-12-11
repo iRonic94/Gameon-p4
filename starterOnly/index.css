@@ -1,13 +1,22 @@
-/*modal message after the submit button*/
-.success-message {
-    min-height: 675px;
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    max-width: 1300px;
+    overflow-x: hidden;
+}
+
+/* Header and navigation */
+.topnav {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    position: relative;
-    box-sizing: border-box;
-    padding: 20px;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin: 2rem 3.5%;
+    overflow: visible;
 }
 
 /*adding underline for active and when the user hover the menu items */
@@ -19,15 +28,252 @@
     border-bottom: 1px solid white;
 }
 
-/*Highlight invalid inputs*/
-.invalid {
-    border: 2px solid red;
+.header-logo,
+.main-navbar {
+    float: none;
 }
 
-/*Error message*/
-.error-message {
-    color: red;
-    font-size: 12px;
+.header-logo {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+}
+
+.header-logo img {
     display: block;
-    margin-top: 5px;
+    max-width: 100%;
+    height: auto;
+    padding-right: 0;
+}
+
+.main-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.topnav a {
+    float: none;
+    display: block;
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    line-height: 1.2;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.topnav .icon {
+    display: none;
+}
+
+/* Main content and hero section */
+main {
+    margin: 0 20px 15px;
+    padding: 0 2vw;
+    font-size: 100%;
+    font-weight: normal;
+    text-align: left;
+}
+
+.hero-section {
+    min-height: min(760px, 86vh);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.hero-content::after {
+    width: 80px;
+    right: -40px;
+}
+
+.hero-headline {
+    max-width: 100%;
+    font-size: clamp(3.1rem, 5vw, 5.25rem);
+    line-height: 0.98;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.hero-text {
+    width: auto;
+    max-width: 31rem;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    line-height: 1.55;
+}
+
+.hero-content .btn-signup {
+    margin-top: 2.5rem;
+}
+
+/* Tablet */
+@media screen and (max-width: 900px) {
+    .topnav {
+        margin: 1.5rem 3%;
+    }
+
+    .topnav a {
+        padding: 0.6rem 0.65rem;
+        font-size: 0.9rem;
+    }
+
+    .hero-content {
+        padding: 2.25rem;
+    }
+
+    .hero-headline {
+        font-size: clamp(2.8rem, 6vw, 4.2rem);
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 800px) {
+    main {
+        margin: 0 12px 12px;
+        padding: 0 10px;
+    }
+
+    .hero-section {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    .hero-content {
+        min-width: 0;
+        width: 100%;
+        padding: 1.5rem 1.25rem;
+        background: #fff;
+        color: #000;
+    }
+
+    .hero-content::after {
+        content: none;
+    }
+
+    .hero-headline {
+        font-size: clamp(2.6rem, 10vw, 4rem);
+        line-height: 1;
+    }
+
+    .hero-text {
+        width: auto;
+        max-width: none;
+        margin-top: 1.25rem;
+        font-size: 1.1rem;
+    }
+
+    .hero-content .btn-signup {
+        display: none;
+    }
+
+    .hero-img {
+        width: 100%;
+        min-height: 0;
+    }
+
+    .hero-img img {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: 62vh;
+        aspect-ratio: 16 / 10;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    .hero-section>.btn-signup {
+        display: block;
+        align-self: center;
+        margin: 1.5rem auto 0.5rem;
+        padding: 0.8rem 2rem;
+    }
+
+    .topnav {
+        display: block;
+        margin: 1.25rem 1.5rem;
+    }
+
+    .header-logo {
+        float: left;
+    }
+
+    .main-navbar {
+        display: block;
+        overflow: hidden;
+    }
+
+    .topnav a {
+        display: none;
+    }
+
+    .topnav a.icon {
+        display: block;
+        float: right;
+        margin: 0;
+    }
+
+    .topnav.responsive {
+        position: relative;
+    }
+
+    .topnav.responsive .main-navbar {
+        clear: both;
+        padding-top: 0.75rem;
+    }
+
+    .topnav.responsive a {
+        display: block;
+        float: none;
+        text-align: left;
+    }
+
+    .topnav.responsive a.icon {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .topnav a:hover {
+        background-color: unset;
+        color: #ff0000;
+        border-radius: 15px;
+    }
+
+    .topnav a.active {
+        background-color: unset;
+        color: #ff0000;
+        border-radius: 15px;
+    }
+
+    .copyrights {
+        margin-top: 2rem;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .content {
+        width: 100%;
+        margin: 5.5rem auto;
+    }
+
+    .modal-body {
+        padding: 1rem 1.1rem 1.5rem;
+    }
+
+    .checkbox-label,
+    .checkbox2-label {
+        font-size: 0.75rem;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 0.8rem 1rem;
+    }
 }
